@@ -25,6 +25,12 @@ def workflow_labels():
         bg = im.getpixel((round((x0 + 2) * scale), round(162 * scale)))
         draw.rectangle(tuple(round(v*scale) for v in (x0, 145, x1, 161)), fill=bg)
         draw.text(((x0 + x1) * scale/2, 153 * scale), label, font=font, fill='#111111', anchor='mm')
+    bx0, bx1 = 244, 463
+    draw.rectangle(tuple(round(v * scale) for v in (bx0, 7, bx1, 23)),
+                   fill=im.getpixel((round(247 * scale), round(13 * scale))))
+    bfont = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', round(8.8 * scale))
+    draw.text((round((bx0 + bx1) / 2 * scale), round(14.6 * scale)),
+              'B. Expression Scaling and Skeleton Perturbation', font=bfont, fill='#111111', anchor='mm')
     im.save(FIG/'Figure1.png', dpi=(600,600))
     im.save(FIG/'Figure1.pdf', resolution=600)
     for ext in ('png', 'pdf'):
@@ -122,8 +128,8 @@ def network_figure():
             ax.text(0,.18,'18 reference edges',ha='center',fontsize=14,weight='bold',color=ink['reference'])
             ax.text(0,-.015,'17 activations · 1 inhibition',ha='center',fontsize=11,color='#546573')
     handles = [Line2D([],[],color=ink[k],ls='--' if k=='FN' else '-',lw=2,label=label) for k,label in
-               [('TP',f'True positive ({len(tp)})'),('FP',f'False positive ({len(actual)-len(tp)})'),
-                ('FN',f'False negative ({len(reference)-len(tp)})'),('feedback','Inhibitory feedback · recovered')]]
+               [('TP',f'True positive activation ({sum(actual[e] > 0 for e in tp)})'),('FP',f'False positive ({len(actual)-len(tp)})'),
+                ('FN',f'False negative ({len(reference)-len(tp)})'),('feedback','Inhibitory feedback TP (1)')]]
     fig.suptitle('dyn-LL reference and signed recovery',fontsize=21,fontweight='bold',y=.97)
     fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.5,.054),ncol=4,frameon=False,fontsize=11.5)
     fig.text(.5,.039,'Arrowhead: activation     ·     T-bar: repression',ha='center',va='top',fontsize=10.5,color='#4b5963')

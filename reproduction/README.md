@@ -19,3 +19,7 @@ Use Python 3.13.3 and `python -m pip install -r analysis/requirements-locked.txt
 The scale analysis retains the regression mean model and skips division by the fitted conditional standard deviation in the no-scale variant. `scale_ablation.csv` records scores by operating point, `scale_diagnostics.csv` records floor use and support checks, and `scale_edge_scores/` includes both score matrices and aligned reference labels. `orientation_counts.csv` separates correct-only, wrong-only, both, and neither. `dropout_top26_summary.csv` gives the 10-replicate Top-26 summary. A baseline without sign estimates has no signed AP or sign accuracy.
 
 The TEG-Net source uses the repository MIT license. The bundled upstream NOTEARS implementation retains its Apache-2.0 terms in `analysis/vendor/`.
+
+## Serial timing follow-up
+
+Run `python -B analysis/timing_serial.py` for the three nested TEG-Net traces per circuit. Run `python -B analysis/timing_serial.py --baselines` for the 2,000-cell comparison. Run `python -B analysis/plot_timing.py` to render Fig. S3 from `results/timing.csv`. The companion archive supplies the measured timing CSVs and host metadata, plus the final workflow figure. The recorded timings and ranking evaluations use the same locked inference code.
