@@ -1,0 +1,62 @@
+{
+  "version": "cbac-revision-v1.0.0",
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "arboreto": "0.1.6",
+    "lingam": "1.12.2",
+    "dask": "2026.6.0",
+    "distributed": "2026.6.0",
+    "matplotlib": "3.10.7",
+    "python-docx": "1.2.0",
+    "requests": "2.32.3",
+    "pymupdf": "1.28.2",
+    "pillow": "12.0.0"
+  },
+  "simulation_source": {
+    "concept_doi": "10.5281/zenodo.3378975",
+    "local_archive_sha256": "abade5a6ce0c0a77953ed640cd5a972c603d6ac440cb303fe339df1b6a75ae00",
+    "packaged_subset_sha256": "44af215e95074207a57c52515dce825dcdd710d6f5dd7c15ea4cbebf5b377f85",
+    "release_input_doi": "10.5281/zenodo.3466110",
+    "matched_input_members": 100
+  },
+  "experimental_expression": {
+    "accession": "GSE81682",
+    "archive_doi": "10.5281/zenodo.3466110",
+    "sha256": "1fc849499492c25ac72514e79a339c39aa057e58cd272097450875cecb380afa",
+    "members": {
+      "mHSC-E": {
+        "member": "BEELINE-data/inputs/scRNA-Seq/mHSC-E/ExpressionData.csv",
+        "crc32": "1389e4db"
+      },
+      "mHSC-GM": {
+        "member": "BEELINE-data/inputs/scRNA-Seq/mHSC-GM/ExpressionData.csv",
+        "crc32": "061e0df3"
+      },
+      "mHSC-L": {
+        "member": "BEELINE-data/inputs/scRNA-Seq/mHSC-L/ExpressionData.csv",
+        "crc32": "892c467b"
+      }
+    }
+  },
+  "experimental_reference": {
+    "archive_doi": "10.5281/zenodo.3701939",
+    "sha256": "d54fc6ed6529141e85f94803d2c730a8173a3e867026227528ff1ae832765607",
+    "member": "Networks/mouse/mHSC-ChIP-seq-network.csv"
+  },
+  "notears": {
+    "source": "https://github.com/xunzheng/notears/blob/master/notears/linear.py",
+    "sha256": "39644acd5b5d5ebc5fb5be5783365137eaa3b309df73bc0a75bad1942a0a426f",
+    "license": "Apache-2.0"
+  },
+  "seeds": {
+    "algorithm": 42,
+    "bootstrap": 20261203,
+    "mechanism": "1001–1040",
+    "nested_timing": "5000 + repeat"
+  }
+}
